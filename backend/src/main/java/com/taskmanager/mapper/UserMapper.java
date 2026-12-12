@@ -1,3 +1,4 @@
+
 package com.taskmanager.mapper;
 
 import com.taskmanager.dto.request.UserRequestDto;
@@ -10,15 +11,16 @@ public class UserMapper {
     }
 
     public static User toEntity(UserRequestDto request) {
+
         User user = new User();
 
         user.setName(request.getName());
         user.setEmail(request.getEmail());
-
         return user;
     }
 
     public static UserResponseDto toResponseDto(User user) {
+
         UserResponseDto response = new UserResponseDto();
 
         response.setId(user.getId());

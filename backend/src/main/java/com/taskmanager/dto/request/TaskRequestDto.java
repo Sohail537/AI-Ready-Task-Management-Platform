@@ -21,9 +21,6 @@ public class TaskRequestDto {
 
     private LocalDate dueDate;
 
-    @NotNull(message = "User ID is required")
-    private Long userId;
-
     public TaskRequestDto() {
     }
 
@@ -57,13 +54,5 @@ public class TaskRequestDto {
 
     public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
-    }
-
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
     }
 }

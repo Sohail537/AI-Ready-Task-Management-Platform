@@ -54,6 +54,23 @@ public class GlobalExceptionHandler {
                                 .status(HttpStatus.CONFLICT)
                                 .body(error);
         }
+        
+        @ExceptionHandler(UsernameNotFoundException.class)
+        public ResponseEntity<ErrorResponseDto> handleUsernameNotFound(
+                        UsernameNotFoundException ex,
+                        HttpServletRequest request) {
+
+                ErrorResponseDto error = new ErrorResponseDto(
+                                LocalDateTime.now(),
+                                404,
+                                "Not Found",
+                                ex.getMessage(),
+                                request.getRequestURI());
+
+                return ResponseEntity
+                                .status(HttpStatus.NOT_FOUND)
+                                .body(error);
+        }
 
         @ExceptionHandler(MethodArgumentNotValidException.class)
         public ResponseEntity<ErrorResponseDto> handleValidationErrors(

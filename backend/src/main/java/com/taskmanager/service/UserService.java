@@ -8,6 +8,7 @@ import com.taskmanager.exception.ResourceNotFoundException;
 import com.taskmanager.mapper.UserMapper;
 import com.taskmanager.repository.UserRepository;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,28 +17,42 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public UserResponseDto createUser(UserRequestDto request) {
-        String normalizedEmail = request.getEmail()
-                .trim()
-                .toLowerCase();
+        public UserResponseDto createUser(UserRequestDto request) {
 
-        if (userRepository.existsByEmail(normalizedEmail)) {
-            throw new EmailAlreadyExistsException(
-                    "Email already registered: " + normalizedEmail
-            );
+                String normalizedEmail = request.getEmail()
+                        .trim()
+                        .toLowerCase(java.util.Locale.ROOT);
+
+                if (userRepository.existsByEmail(normalizedEmail)) {
+                        throw new EmailAlreadyExistsException(
+                                "Email already registered: " + normalizedEmail
+                        );
+                }
+
+                User user = UserMapper.toEntity(request);
+
+                user.setEmail(normalizedEmail);
+
+                String encodedPassword = passwordEncoder.encode(
+                        request.getPassword()
+                );
+
+                user.setPasswordHash(encodedPassword);
+
+                User savedUser = userRepository.save(user);
+
+                return UserMapper.toResponseDto(savedUser);
         }
-
-        User user = UserMapper.toEntity(request);
-        user.setEmail(normalizedEmail);
-        User savedUser = userRepository.save(user);
-
-        return UserMapper.toResponseDto(savedUser);
-    }
 
     public UserResponseDto getUserById(Long id) {
         User user = userRepository.findById(id)
