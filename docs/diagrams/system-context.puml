@@ -1,0 +1,17 @@
+@startuml
+actor User
+rectangle "React + TypeScript Frontend" as UI
+rectangle "Spring Boot Modular Monolith" as API {
+  component "REST Controllers" as C
+  component "Services" as S
+  component "JWT + RBAC Security" as SEC
+  component "Repositories" as R
+}
+database PostgreSQL as DB
+User --> UI
+UI --> C : HTTPS / JSON + JWT
+C --> SEC
+C --> S
+S --> R
+R --> DB
+@enduml
