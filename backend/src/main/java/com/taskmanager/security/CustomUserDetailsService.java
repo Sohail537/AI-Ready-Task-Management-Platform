@@ -1,13 +1,12 @@
-
 package com.taskmanager.security;
 
 import com.taskmanager.entity.User;
 import com.taskmanager.repository.UserRepository;
 
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-
 import org.springframework.stereotype.Service;
 
 import java.util.Locale;
@@ -28,13 +27,21 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         User user = userRepository.findByEmail(normalizedEmail)
                 .orElseThrow(() ->
-                        new UsernameNotFoundException("Invalid email or password")
+                        new UsernameNotFoundException(
+                                "Invalid email or password"
+                        )
                 );
+
+        var authorities = user.getRoles()
+                .stream()
+                .map(role -> new SimpleGrantedAuthority(role.getName()))
+                .toList();
 
         return new CustomUserDetails(
                 user.getId(),
                 user.getEmail(),
-                user.getPasswordHash()
+                user.getPasswordHash(),
+                authorities
         );
     }
 }

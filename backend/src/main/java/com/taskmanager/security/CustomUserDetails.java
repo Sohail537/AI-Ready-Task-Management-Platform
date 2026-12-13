@@ -1,8 +1,6 @@
-
 package com.taskmanager.security;
 
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
@@ -15,28 +13,25 @@ public class CustomUserDetails implements UserDetails {
     private final String passwordHash;
     private final Collection<? extends GrantedAuthority> authorities;
 
-    public CustomUserDetails(Long userId, String email, String passwordHash) {
+    public CustomUserDetails(
+            Long userId,
+            String email,
+            String passwordHash,
+            Collection<? extends GrantedAuthority> authorities) {
+
         this.userId = userId;
         this.email = email;
         this.passwordHash = passwordHash;
-
-        // Every registered user receives ROLE_USER for now.
-        this.authorities = List.of(
-                new SimpleGrantedAuthority("ROLE_USER")
-        );
+        this.authorities = List.copyOf(authorities);
     }
 
     public Long getUserId() {
         return userId;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return authorities;
+    public String getUsername() {
+        return email;
     }
 
     @Override
@@ -45,8 +40,8 @@ public class CustomUserDetails implements UserDetails {
     }
 
     @Override
-    public String getUsername() {
-        return email;
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return authorities;
     }
 
     @Override
