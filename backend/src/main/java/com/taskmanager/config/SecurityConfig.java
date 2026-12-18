@@ -3,6 +3,8 @@ package com.taskmanager.config;
 import com.taskmanager.security.JwtAuthenticationEntryPoint;
 import com.taskmanager.security.JwtAuthenticationFilter;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,6 +17,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
@@ -46,7 +51,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {
 
-        http.csrf(csrf -> csrf.disable())
+        http
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(
                         SessionCreationPolicy.STATELESS))
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(
@@ -80,4 +87,34 @@ public class SecurityConfig {
 
         return http.build();
     }
+    
+    @Bean
+        public CorsConfigurationSource corsConfigurationSource() {
+                CorsConfiguration configuration = new CorsConfiguration();
+
+                // Allow requests from Next.js
+                configuration.setAllowedOrigins(
+                        List.of("http://localhost:3000")
+                );
+
+                // Allow these HTTP methods
+                configuration.setAllowedMethods(
+                        List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+                );
+
+                // Allow these request headers
+                configuration.setAllowedHeaders(
+                        List.of("Authorization", "Content-Type", "Accept")
+                );
+
+                // We use JWT bearer tokens, not cookie-based authentication
+                configuration.setAllowCredentials(false);
+
+                UrlBasedCorsConfigurationSource source =
+                        new UrlBasedCorsConfigurationSource();
+
+                source.registerCorsConfiguration("/**", configuration);
+
+                return source;
+        }
 }

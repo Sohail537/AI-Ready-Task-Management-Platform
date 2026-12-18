@@ -1,4 +1,4 @@
-# AI-Ready Enterprise Task Management Platform
+<!-- # AI-Ready Enterprise Task Management Platform
 
 A full-stack task management application built with **Java, Spring Boot, React, TypeScript, and PostgreSQL**.
 
@@ -564,3 +564,182 @@ Suggestions, improvements, and constructive feedback are welcome.
 ## License
 
 A license will be selected before the project is published for broader reuse.
+ -->
+
+
+
+# AI-Ready Enterprise Task Management Platform
+
+A full-stack task management application built using Java, Spring Boot, PostgreSQL, Next.js and TypeScript. The project focuses on enterprise backend development, secure authentication, role-based authorization, frontend integration and future AI-powered capabilities.
+
+## Project Goals
+
+- Build a production-oriented full-stack application.
+- Strengthen Java, Spring Boot and React/Next.js skills.
+- Implement secure REST APIs and authentication.
+- Apply software engineering principles and design patterns.
+- Practice automated testing and API integration.
+- Gradually introduce AI-powered task management features.
+
+## Technology Stack
+
+### Backend
+- Java 21
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- PostgreSQL
+- JWT Authentication
+- BCrypt Password Hashing
+- Maven
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Planned Frontend Technologies
+- Redux Toolkit
+- TanStack Query
+- shadcn/ui
+- Axios
+- React Hook Form
+- Zod
+- Vitest
+- Playwright
+
+### Development and Testing
+- Git and GitHub
+- Visual Studio Code
+- DBeaver
+- Bruno API Client
+
+## Architecture
+
+The application follows a frontend-backend separation.
+
+- Next.js provides the user interface.
+- Spring Boot handles business logic and REST APIs.
+- Spring Security manages authentication and authorization.
+- PostgreSQL stores application data.
+- The frontend communicates with the backend through HTTP APIs.
+
+See:
+- [System Architecture](docs/architecture/system-architecture.md)
+- [Frontend Architecture](docs/architecture/frontend-architecture.md)
+- [Authentication and Authorization](docs/security/authentication-and-authorization.md)
+- [API Documentation](docs/api/api-documentation.md)
+
+## Implemented Features
+
+### Backend
+- Task CRUD operations.
+- Task filtering, pagination and sorting.
+- User registration and login.
+- Password hashing using BCrypt.
+- JWT-based authentication.
+- Authenticated user identity management.
+- User-specific task ownership.
+- Role-based access control.
+- ROLE_USER and ROLE_ADMIN.
+- Admin-only user-management GET endpoints.
+- Request validation and exception handling.
+- Centralized CORS configuration for frontend integration.
+
+### Frontend
+- Next.js application foundation.
+- TypeScript-based components.
+- React component fundamentals.
+- Props and state management fundamentals.
+- useEffect and component lifecycle synchronization.
+- Basic REST API integration using fetch.
+- Backend health-check integration.
+
+## Repository Structure
+
+```text
+AI-Ready-Task-Management-Platform/
+├── backend/
+├── frontend/
+├── database/
+├── api-tests/
+├── docs/
+│   ├── architecture/
+│   ├── security/
+│   └── api/
+├── README.md
+└── .gitignore
+```
+
+## Local Development Setup
+
+### Backend
+
+1. Install Java 21.
+2. Install PostgreSQL.
+3. Create the project database.
+4. Configure backend application properties.
+5. Start the Spring Boot application.
+
+Default backend URL:
+
+http://localhost:8080
+
+### Frontend
+
+1. Install Node.js and npm.
+2. Navigate to the frontend directory.
+3. Install dependencies.
+4. Start the Next.js development server.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Default frontend URL:
+
+http://localhost:3000
+
+## Environment Configuration
+
+Configure database credentials and JWT secrets using environment variables or local configuration.
+
+Never commit passwords, JWT secrets or other sensitive credentials.
+
+## Current Development Status
+
+| Area | Status |
+|---|---|
+| Backend CRUD | Completed |
+| User management | Implemented |
+| JWT authentication | Implemented |
+| Task ownership | Implemented |
+| RBAC | Implemented through Step 24.16 |
+| Backend security testing | RBAC authorization checks completed |
+| Next.js foundation | Implemented |
+| React fundamentals | Learning completed through Step 5 |
+| Basic API integration | In progress |
+| CORS configuration | Configured |
+| Redux Toolkit | Planned |
+| TanStack Query | Planned |
+| shadcn/ui | Planned |
+| Automated backend testing | Planned |
+| Advanced AI features | Planned |
+
+## Future Enhancements
+
+- Automated backend testing with JUnit and Mockito.
+- Advanced frontend state management.
+- Improved task dashboard and user experience.
+- Admin dashboard.
+- Comprehensive frontend and backend testing.
+- Performance optimization.
+- AI-powered task recommendations and productivity features.
+
+## Project Philosophy
+
+This project is being developed incrementally with an emphasis on understanding the underlying concepts, writing maintainable code, testing functionality and applying real-world software engineering practices.
