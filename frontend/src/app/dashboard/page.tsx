@@ -1,11 +1,9 @@
-import BackendStatus from "@/components/dashboard/backend-status";
+import Counter from "@/features/counter/Counter";
 
-export default function DashboardPage() {
-  return (
-    <main>
-      <h1>Dashboard</h1>
-
-      <BackendStatus />
-    </main>
-  );
+export default function Home() {
+    return (
+        <main>
+            <Counter />
+        </main>
+    );
 }
