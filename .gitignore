@@ -10,8 +10,11 @@
 **/frontend/.next/
 **/frontend/out/
 
-# Environment variables and secrets
-.env.local
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
 application-local.properties
 application-local.yml
 
