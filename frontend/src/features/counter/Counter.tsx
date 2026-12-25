@@ -1,24 +1,25 @@
 "use client";
 
-import { useSelector, useDispatch } from "react-redux";
-import type { RootState, AppDispatch } from "@/lib/store";
-
+import { selectCurrentUser } from "../auth/authSlice";
 import {
     increment,
     decrement,
     incrementByAmount,
     reset,
 } from "./counterSlice";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 
 export default function Counter() {
-    const count = useSelector(
-        (state: RootState) => state.counter.value
+    const count = useAppSelector(
+        (state) => state.counter.value
     );
-    const dispatch = useDispatch<AppDispatch>();
+    const user = useAppSelector(selectCurrentUser);
+    const dispatch = useAppDispatch();
 
     return (
         <div>
             <h2>Redux Counter</h2>
+            <p>Welcome, {user?.email}</p><br />
 
             <p>Count: {count}</p>
 

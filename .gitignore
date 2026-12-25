@@ -11,11 +11,7 @@
 **/frontend/out/
 
 # Environment variables and secrets
-.env
-.env.*
 .env.local
-.env.*.local
-!.env.example
 application-local.properties
 application-local.yml
 

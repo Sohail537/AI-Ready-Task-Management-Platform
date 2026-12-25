@@ -35,6 +35,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        String path = request.getServletPath();
+
+        boolean shouldSkip =
+                "/api/auth/login".equals(path)
+                || ("/api/users".equals(path)
+                && "POST".equalsIgnoreCase(request.getMethod()));
+
+        return shouldSkip;
+    }
+
+    @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
