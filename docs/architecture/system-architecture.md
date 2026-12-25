@@ -122,3 +122,38 @@ Only explicitly configured origins, methods and headers should be allowed.
 - Caching and performance improvements.
 - AI-powered services.
 - Monitoring and deployment infrastructure.
+
+## 8 Frontend and Backend Communication
+
+The application follows a client-server architecture.
+
+The Next.js frontend communicates with the Spring Boot backend
+through REST APIs.
+
+## 9 Frontend Responsibilities
+- Render application UI.
+- Manage component-level state.
+- Manage shared client-side state using Redux Toolkit.
+- Send HTTP requests to backend APIs.
+- Handle authentication-related UI state.
+- Display API responses and errors.
+
+## 10 Backend Responsibilities
+- Expose REST APIs.
+- Authenticate users.
+- Generate JWT access tokens.
+- Validate JWT tokens.
+- Enforce role-based authorization.
+- Manage business logic and persistence.
+
+## 11 Authentication Flow
+
+1. User submits login credentials through the Next.js login form.
+2. Frontend sends a POST request to `/api/auth/login`.
+3. Spring Boot validates the credentials.
+4. Backend generates and returns an access token.
+5. Frontend stores the access token and user information in Redux.
+6. User is redirected to the dashboard.
+
+The frontend is responsible for presentation and client-side
+state management. Backend authorization remains authoritative.

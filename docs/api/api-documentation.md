@@ -43,21 +43,49 @@ The backend automatically assigns ROLE_USER.
 
 ### Login
 
-```http
+Endpoint:
+
 POST /api/auth/login
-Content-Type: application/json
-```
 
-Authentication: Public
+Description:
 
-Purpose:
-Authenticates a user and generates a JWT.
+Authenticates a registered user and returns JWT authentication data.
 
-Protected API requests must include the token:
+Request Body:
 
-```http
-Authorization: Bearer <JWT_TOKEN>
-```
+| Field | Type | Required |
+|---|---|---|
+| email | String | Yes |
+| password | String | Yes |
+
+Successful Response:
+
+| Field | Type | Description |
+|---|---|---|
+| userId | Number | Authenticated user ID |
+| email | String | User email |
+| accessToken | String | JWT access token |
+| tokenType | String | Token type |
+| expiresIn | Number | Token lifetime in seconds |
+| message | String | Response message |
+
+Example:
+
+{
+  "userId": 2,
+  "email": "user@example.com",
+  "accessToken": "REDACTED",
+  "tokenType": "Bearer",
+  "expiresIn": 900,
+  "message": "Login successful"
+}
+
+Frontend Integration:
+
+- Login API implemented in authService.ts.
+- Login form implemented in LoginForm.tsx.
+- Authentication state managed using Redux Toolkit.
+- Successful login redirects to /dashboard.
 
 ## 4. User APIs
 

@@ -649,13 +649,19 @@ See:
 - Centralized CORS configuration for frontend integration.
 
 ### Frontend
-- Next.js application foundation.
-- TypeScript-based components.
-- React component fundamentals.
-- Props and state management fundamentals.
-- useEffect and component lifecycle synchronization.
-- Basic REST API integration using fetch.
-- Backend health-check integration.
+
+- Next.js with App Router
+- React and TypeScript
+- Client and Server Components
+- React Hooks: useState, useEffect
+- API integration using Fetch API
+- AbortController for request cancellation
+- Reusable API helper
+- Environment-based API configuration
+- Redux Toolkit state management
+- Authentication state management
+- Login form integration with Spring Boot
+- JWT access token handling in Redux
 
 ## Repository Structure
 
@@ -710,35 +716,37 @@ Configure database credentials and JWT secrets using environment variables or lo
 
 Never commit passwords, JWT secrets or other sensitive credentials.
 
-## Current Development Status
+## Current Development Progress
 
-| Area | Status |
-|---|---|
-| Backend CRUD | Completed |
-| User management | Implemented |
-| JWT authentication | Implemented |
-| Task ownership | Implemented |
-| RBAC | Implemented through Step 24.16 |
-| Backend security testing | RBAC authorization checks completed |
-| Next.js foundation | Implemented |
-| React fundamentals | Learning completed through Step 5 |
-| Basic API integration | In progress |
-| CORS configuration | Configured |
-| Redux Toolkit | Planned |
-| TanStack Query | Planned |
-| shadcn/ui | Planned |
-| Automated backend testing | Planned |
-| Advanced AI features | Planned |
+### Backend
+- Spring Boot REST API
+- User registration and authentication
+- JWT-based authentication
+- Spring Security configuration
+- Role-based access control
+- Task CRUD operations
+- Request validation and exception handling
+- User-specific task ownership
 
-## Future Enhancements
+### Frontend
+- Next.js application setup
+- App Router and layouts
+- React fundamentals and TypeScript
+- API integration
+- Request cancellation using AbortController
+- Redux Toolkit setup
+- Authentication slice
+- Login API integration
+- Login form and error handling
+- JWT access token stored in Redux memory
 
-- Automated backend testing with JUnit and Mockito.
-- Advanced frontend state management.
-- Improved task dashboard and user experience.
-- Admin dashboard.
-- Comprehensive frontend and backend testing.
-- Performance optimization.
-- AI-powered task recommendations and productivity features.
+### Upcoming
+- Authenticated API requests
+- Protected frontend routes
+- Logout integration
+- Tailwind CSS and shadcn/ui
+- TanStack Query
+- React Hook Form and Zod
 
 ## Project Philosophy
 

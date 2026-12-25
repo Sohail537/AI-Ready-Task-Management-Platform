@@ -2,6 +2,35 @@
 
 This document tracks significant project milestones.
 
+## [Unreleased]
+
+### Added
+- Implemented Redux authentication slice.
+- Added authentication state and user interfaces.
+- Added typed Redux hooks.
+- Integrated frontend login with Spring Boot authentication API.
+- Implemented login form using React controlled components.
+- Added login loading and error states.
+- Added dashboard redirection after successful login.
+- Added environment-based backend API URL configuration.
+
+### Changed
+- Updated frontend authentication state to match the backend
+  LoginResponseDto.
+- Configured frontend API communication to use HTTP localhost
+  backend URL during development.
+
+### Security
+- JWT access token stored in Redux memory.
+- No localStorage-based token persistence.
+- Backend remains responsible for authentication and authorization.
+
+### Next
+- Implement authenticated API requests.
+- Implement frontend route protection.
+- Implement logout integration.
+- Handle JWT expiration.
+
 ## Backend Development
 
 ### Core Task Management

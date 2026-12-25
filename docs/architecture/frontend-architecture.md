@@ -10,13 +10,14 @@ It is responsible for user interaction, presentation, client-side state and comm
 
 | Technology | Responsibility |
 |---|---|
-| Next.js | React framework and application routing |
-| React | Component-based UI |
+| Next.js | Frontend framework |
+| React | UI components |
 | TypeScript | Static type checking |
-| Tailwind CSS | Utility-first styling |
-| shadcn/ui | Reusable UI components |
-| Redux Toolkit | Global client state |
-| TanStack Query | Server state and API caching |
+| Redux Toolkit | Global client-side state |
+| Fetch API | HTTP communication |
+| Tailwind CSS | Styling |
+| shadcn/ui | UI components |
+| TanStack Query | Server-state management (planned) |
 | Axios | HTTP client, if adopted |
 | React Hook Form | Form state management |
 | Zod | Data validation |
@@ -30,24 +31,57 @@ The application uses the Next.js App Router and src directory.
 Expected initial structure:
 
 ```text
-frontend/
-├── public/
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   │
-│   └── components/
-│       └── dashboard/
-│           └── backend-status.tsx
-│
-├── package.json
-├── tsconfig.json
-└── next.config.ts
+frontend/src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── login/
+│       └── page.tsx
+├── features/
+│   ├── auth/
+│   │   ├── authSlice.ts
+│   │   ├── authService.ts
+│   │   └── LoginForm.tsx
+│   └── counter/
+├── lib/
+│   ├── api.ts
+│   ├── hooks.ts
+│   └── store.ts
+├── types/
+│   └── auth.ts
+└── app/
+    └── providers.tsx
 ```
 
 This structure will evolve as additional features are introduced.
+
+## State Management Strategy
+
+Redux Toolkit:
+- Authentication state
+- Logged-in user information
+- Access token
+- User preferences (planned)
+
+React useState:
+- Form input values
+- Loading indicators
+- Component-specific UI state
+
+TanStack Query:
+- Task API responses
+- Server-state caching
+- API loading and error states (planned)
+
+## Authentication State
+
+The authentication slice maintains:
+
+- token: string | null
+- user: AuthUser | null
+
+The Redux store is currently in-memory.
+Authentication state is not persisted across browser refreshes.
 
 ## 4. React Fundamentals
 

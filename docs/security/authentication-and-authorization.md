@@ -42,6 +42,58 @@ Authenticated requests use:
 Authorization: Bearer <JWT_TOKEN>
 ```
 
+## Frontend Authentication
+
+The frontend integrates with the backend authentication API.
+
+### Login Endpoint
+
+POST /api/auth/login
+
+Request:
+
+{
+  "email": "user@example.com",
+  "password": "password"
+}
+
+Successful response:
+
+{
+  "userId": 2,
+  "email": "user@example.com",
+  "accessToken": "REDACTED",
+  "tokenType": "Bearer",
+  "expiresIn": 900,
+  "message": "Login successful"
+}
+
+### Frontend Authentication Handling
+
+1. Login credentials are submitted through LoginForm.
+2. authService sends the request to Spring Boot.
+3. The returned access token is dispatched to Redux.
+4. User information is stored in the authentication slice.
+5. The frontend redirects the user to the dashboard.
+
+### Token Storage
+
+The access token is currently stored in Redux memory.
+
+Consequences:
+- Redux state resets on browser refresh.
+- The token is not persisted in localStorage.
+- A new authentication flow will be required after a full reload.
+
+### Important Security Considerations
+
+- Frontend authentication state is not a security boundary.
+- Backend JWT validation remains mandatory.
+- Backend role-based authorization remains authoritative.
+- Passwords must never be stored in Redux.
+- Access tokens must not be logged or exposed in application logs.
+- Token expiration and refresh handling must be implemented.a
+
 ## 5. JWT Validation
 
 The JWT authentication filter:
